@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+type WorkItem = { image: string; category: string; title: string };
+
 const services = [
   ["01", "Logo design", "A clean logo people can recognise on your sign, shirt, flyer or social page."],
   ["02", "Branding", "We put your name and logo on shirts, caps, souvenirs and business materials."],
@@ -16,7 +18,7 @@ const services = [
   ["06", "Stamps & finishing", "Rubber stamps, keyholders and the small details that make your business look complete."],
 ];
 
-const catalogue = [
+const catalogue: WorkItem[] = [
   { image: "IMG-20261231-WA0037.jpg", category: "Logo & branding", title: "Logo production" },
   { image: "IMG-20261231-WA0055.jpg", category: "Logo & branding", title: "Branded shirts" },
   { image: "IMG-20261231-WA0051.jpg", category: "Logo & branding", title: "Branded caps" },
@@ -66,6 +68,8 @@ export default function Home() {
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [category, setCategory] = useState("All work");
   const [heroSlide, setHeroSlide] = useState(0);
+  const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
+  const [enquiry, setEnquiry] = useState({ name: "", phone: "", need: "", deadline: "", details: "" });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -85,6 +89,15 @@ export default function Home() {
   }, []);
 
   const closeMenu = () => setMenu(false);
+  const openEnquiry = (work: WorkItem) => setSelectedWork(work);
+  const sendEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!selectedWork || !enquiry.name || !enquiry.phone || !enquiry.need) return;
+    const message = `Hello Rainbow Arts, I want to enquire about ${selectedWork.title}.\n\nName: ${enquiry.name}\nPhone: ${enquiry.phone}\nWhat I need: ${enquiry.need}\nWhen I need it: ${enquiry.deadline || "Not sure yet"}\nMore details: ${enquiry.details || "None"}`;
+    window.open(`https://wa.me/2348038738932?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    setSelectedWork(null);
+    setEnquiry({ name: "", phone: "", need: "", deadline: "", details: "" });
+  };
 
   return (
     <main ref={root}>
@@ -104,11 +117,11 @@ export default function Home() {
 
       <div className="marquee"><div className="marquee-track">SIGNAGE <span>✦</span> BRANDING <span>✦</span> PRINTS <span>✦</span> TROPHIES <span>✦</span> STAMPS <span>✦</span> SIGNAGE <span>✦</span> BRANDING <span>✦</span> PRINTS <span>✦</span></div></div>
 
-      <section className="visual-wall" id="showcase"><div className="wall-heading"><p className="eyebrow">Work speaks first</p><h2>See what<br /><em>we make.</em></h2></div><div className="wall-grid">{visualWall.map((item) => <article className="wall-card" key={`${item.type}-${item.file}`}>{item.type === "video" ? <video autoPlay muted loop playsInline preload="metadata" src={`/assets/${item.file}`} /> : <img src={`/assets/${item.file}`} alt={item.title} />}<span>{item.title}</span></article>)}</div></section>
+      <section className="visual-wall" id="showcase"><div className="wall-heading"><p className="eyebrow">Work speaks first</p><h2>See what<br /><em>we make.</em></h2></div><div className="wall-grid">{visualWall.map((item) => { const work: WorkItem = { image: item.file, category: item.type === "video" ? "Workshop" : "Rainbow Arts work", title: item.title }; return <button className="wall-card" key={`${item.type}-${item.file}`} onClick={() => openEnquiry(work)} aria-label={`Enquire about ${item.title}`}>{item.type === "video" ? <video autoPlay muted loop playsInline preload="metadata" src={`/assets/${item.file}`} /> : <img src={`/assets/${item.file}`} alt={item.title} />}<span>{item.title}<small>Tap to enquire <ArrowUpRight size={14} /></small></span></button>; })}</div></section>
 
       <section className="intro section reveal"><p className="eyebrow">Built for real businesses</p><h2>From the first idea<br />to the final <em>finish.</em></h2><div className="intro-grid"><p>Rainbow Arts helps people and businesses look the part. From a fresh logo to the sign above your shop, we handle the details that make your name stand out.</p><p>Everything you see here comes from our actual work — signs made by hand, awards finished with care and branding made for people in our community.</p></div></section>
 
-      <section className="work section" id="work"><div className="section-head reveal"><div><p className="eyebrow">The Rainbow Arts catalogue</p><h2>Find the work<br /><em>you need.</em></h2></div><p className="side-copy">Choose a service to see related work from the workshop. Every image here comes from the supplied Rainbow Arts archive.</p></div><div className="catalogue-tabs reveal">{["All work", "Logo & branding", "Signs & numbers", "Awards & plaques", "Prints & stickers"].map((item) => <button key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div><div className="catalogue-grid">{catalogue.filter((item) => category === "All work" || item.category === category).map((item, i) => <button key={item.image} className={`catalogue-item reveal`} onClick={() => setLightbox(item.image)}><img src={`/assets/${item.image}`} alt={item.title} /><span className="catalogue-meta"><b>{item.title}</b><small>{item.category}</small></span><span className="gallery-label">View work <ArrowUpRight size={14} /></span></button>)}</div></section>
+      <section className="work section" id="work"><div className="section-head reveal"><div><p className="eyebrow">The Rainbow Arts catalogue</p><h2>Find the work<br /><em>you need.</em></h2></div><p className="side-copy">Tap any project to see related work and send a direct enquiry.</p></div><div className="catalogue-tabs reveal">{["All work", "Logo & branding", "Signs & numbers", "Awards & plaques", "Prints & stickers"].map((item) => <button key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div><div className="catalogue-grid">{catalogue.filter((item) => category === "All work" || item.category === category).map((item) => <button key={item.image} className="catalogue-item reveal" onClick={() => openEnquiry(item)}><img src={`/assets/${item.image}`} alt={item.title} /><span className="catalogue-meta"><b>{item.title}</b><small>{item.category}</small></span><span className="gallery-label">Enquire about this <ArrowUpRight size={14} /></span></button>)}</div></section>
 
       <section className="process section"><div className="process-card reveal"><p className="eyebrow">How it works</p><h2>Tell us what<br />you need.</h2><p>Send a message, show us your idea and we will guide you from there. We work with your size, your budget and your deadline.</p><a href="#contact" className="button button-light">Make an enquiry <ArrowUpRight size={17} /></a></div><div className="process-video reveal"><video autoPlay muted loop playsInline poster="/assets/IMG-20261231-WA0034.jpg"><source src="/assets/VID-20261231-WA0062.mp4" type="video/mp4" /></video><div className="video-play"><Play size={19} fill="currentColor" /></div><span>In the workshop</span></div></section>
 
@@ -123,6 +136,7 @@ export default function Home() {
       <footer><div className="footer-brand"><span className="brand-mark">R</span><span>RAINBOW<br /><i>ARTS</i></span></div><p>Custom branding and creative production.<br />Made in Nigeria.<br />+234 803 873 8932</p><div className="footer-links"><a href="#work">Instagram <Instagram size={15} /></a><a href="https://wa.me/2348038738932">WhatsApp <MessageCircle size={15} /></a></div><small>© {new Date().getFullYear()} Rainbow Arts</small></footer>
 
       {lightbox && <div className="lightbox" onClick={() => setLightbox(null)}><button aria-label="Close"><X /></button><img src={`/assets/${lightbox}`} alt="Rainbow Arts project enlarged" onClick={(e) => e.stopPropagation()} /></div>}
+      {selectedWork && <div className="enquiry-overlay" role="dialog" aria-modal="true" aria-label={`Enquire about ${selectedWork.title}`} onClick={() => setSelectedWork(null)}><div className="enquiry-panel" onClick={(event) => event.stopPropagation()}><button className="enquiry-close" onClick={() => setSelectedWork(null)} aria-label="Close enquiry"><X /></button><div className="enquiry-preview"><img src={`/assets/${selectedWork.image}`} alt={selectedWork.title} /><div><p className="eyebrow">Rainbow Arts catalogue</p><h2>{selectedWork.title}</h2><span>{selectedWork.category}</span></div></div><form onSubmit={sendEnquiry}><p className="enquiry-intro">Tell Mr Rainbow what you want made. This opens WhatsApp with your details ready to send.</p><label>Your name<input required value={enquiry.name} onChange={(e) => setEnquiry({ ...enquiry, name: e.target.value })} placeholder="Your name" /></label><label>Phone number<input required type="tel" value={enquiry.phone} onChange={(e) => setEnquiry({ ...enquiry, phone: e.target.value })} placeholder="080..." /></label><label>What do you need?<select required value={enquiry.need} onChange={(e) => setEnquiry({ ...enquiry, need: e.target.value })}><option value="">Choose one</option><option>Logo design</option><option>Shirt or cap branding</option><option>Sign or signpost</option><option>Stamp</option><option>Flyer, sticker or poster</option><option>Trophy, plaque or award</option><option>Room or house number</option><option>Something else</option></select></label><label>When do you need it?<input type="text" value={enquiry.deadline} onChange={(e) => setEnquiry({ ...enquiry, deadline: e.target.value })} placeholder="e.g. next Friday" /></label><label>More details<textarea value={enquiry.details} onChange={(e) => setEnquiry({ ...enquiry, details: e.target.value })} placeholder="Size, quantity, colour or any useful detail" rows={3} /></label><button className="button button-dark enquiry-submit" type="submit">Send enquiry on WhatsApp <MessageCircle size={17} /></button></form></div></div>}
     </main>
   );
 }
