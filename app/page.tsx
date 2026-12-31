@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown, Instagram, Menu, MessageCircle, Play, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Instagram, MapPin, Menu, MessageCircle, Play, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -113,7 +113,7 @@ export default function Home() {
       <nav className="nav">
         <a className="brand" href="#top" onClick={closeMenu}><span className="brand-mark">R</span><span>RAINBOW<br /><i>ARTS</i></span></a>
         <div className={menu ? "nav-links open" : "nav-links"}>
-          <a href="#work" onClick={closeMenu}>Our work</a><a href="#services" onClick={closeMenu}>What we do</a><a href="#contact" onClick={closeMenu}>Contact</a>
+          <a href="#work" onClick={closeMenu}>Our work</a><a href="#services" onClick={closeMenu}>What we do</a><a href="#location" onClick={closeMenu}>Location</a><a href="#contact" onClick={closeMenu}>Contact</a>
         </div>
         <a href="https://wa.me/2348038738932?text=Hello%20Rainbow%20Arts%2C%20I%20want%20to%20make%20an%20enquiry" className="nav-cta">Start a project <ArrowUpRight size={16} /></a>
         <button className="menu-btn" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? <X /> : <Menu />}</button>
@@ -139,6 +139,8 @@ export default function Home() {
       <section className="services section" id="services"><div className="section-head reveal"><div><p className="eyebrow">What we do</p><h2>Good work,<br /><em>properly done.</em></h2></div><p className="side-copy">Tap a service to start an enquiry, or use the direct WhatsApp button at the bottom.</p></div><div className="service-list">{services.map(([num, title, copy]) => <button className="service-row reveal" key={num} onClick={() => openEnquiry({ image: serviceImages[title], category: "Rainbow Arts service", title })}><span>{num}</span><h3>{title}</h3><p>{copy}</p><ArrowUpRight className="service-arrow" size={21} /></button>)}</div></section>
 
       <section className="maker-section"><div className="maker-media"><video autoPlay muted loop playsInline src="/assets/VID-20261231-WA0061.mp4" /></div><div className="maker-copy"><p className="eyebrow">The maker behind the work</p><h2>Made by hand.<br /><em>Made to last.</em></h2><p>From the first cut to the final installation, this is the person and process behind Rainbow Arts.</p><a className="button button-dark" href="https://wa.me/2348038738932?text=Hello%20Rainbow%20Arts%2C%20I%20want%20to%20make%20an%20enquiry">Speak to the maker <MessageCircle size={17} /></a></div></section>
+
+      <section className="location-section section" id="location"><div><p className="eyebrow">Find Rainbow Arts</p><h2>Come and see<br /><em>the work.</em></h2></div><div className="location-card"><MapPin size={22} /><p>Workshop landmark</p><h3>Opposite Stephen Keshi Stadium</h3><span>Biosa Amantu Street, Asaba, Delta State, Nigeria</span><a className="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Stephen+Keshi+Stadium+Biosa+Amantu+Street+Asaba" target="_blank" rel="noreferrer">Open location in Maps <ArrowUpRight size={17} /></a></div></section>
 
       <section className="cta" id="contact"><div className="cta-inner reveal"><p className="eyebrow">Have something in mind?</p><h2>Let&apos;s make<br /><em>it visible.</em></h2><a className="button button-dark" href="https://wa.me/2348038738932?text=Hello%20Rainbow%20Arts%2C%20I%20want%20to%20make%20an%20enquiry">Talk to Rainbow Arts <MessageCircle size={17} /></a></div><div className="cta-orb" /></section>
 
