@@ -48,7 +48,7 @@ export default function Home() {
         <div className={menu ? "nav-links open" : "nav-links"}>
           <a href="#work" onClick={closeMenu}>Our work</a><a href="#services" onClick={closeMenu}>What we do</a><a href="#contact" onClick={closeMenu}>Contact</a>
         </div>
-        <a href="https://wa.me/2340000000000?text=Hello%20Rainbow%20Arts%2C%20I%20want%20to%20make%20an%20enquiry" className="nav-cta">Start a project <ArrowUpRight size={16} /></a>
+        <a href="#contact" className="nav-cta">Start a project <ArrowUpRight size={16} /></a>
         <button className="menu-btn" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? <X /> : <Menu />}</button>
       </nav>
 
@@ -67,9 +67,9 @@ export default function Home() {
 
       <section className="services section" id="services"><div className="section-head reveal"><div><p className="eyebrow">What we do</p><h2>Good work,<br /><em>properly done.</em></h2></div><p className="side-copy">Simple services, clear process and a finish you will be proud to put your name on.</p></div><div className="service-list">{services.map(([num, title, copy]) => <div className="service-row reveal" key={num}><span>{num}</span><h3>{title}</h3><p>{copy}</p><ArrowUpRight className="service-arrow" size={21} /></div>)}</div></section>
 
-      <section className="cta" id="contact"><div className="cta-inner reveal"><p className="eyebrow">Have something in mind?</p><h2>Let&apos;s make<br /><em>it visible.</em></h2><a className="button button-dark" href="https://wa.me/2340000000000?text=Hello%20Rainbow%20Arts%2C%20I%20want%20to%20make%20an%20enquiry">Talk to Rainbow Arts <MessageCircle size={17} /></a></div><div className="cta-orb" /></section>
+      <section className="cta" id="contact"><div className="cta-inner reveal"><p className="eyebrow">Have something in mind?</p><h2>Let&apos;s make<br /><em>it visible.</em></h2><a className="button button-dark" href="#services">View services first <MessageCircle size={17} /></a></div><div className="cta-orb" /></section>
 
-      <footer><div className="footer-brand"><span className="brand-mark">R</span><span>RAINBOW<br /><i>ARTS</i></span></div><p>Custom branding and creative production.<br />Made in Nigeria.</p><div className="footer-links"><a href="#work">Instagram <Instagram size={15} /></a><a href="https://wa.me/2340000000000">WhatsApp <MessageCircle size={15} /></a></div><small>© {new Date().getFullYear()} Rainbow Arts</small></footer>
+      <footer><div className="footer-brand"><span className="brand-mark">R</span><span>RAINBOW<br /><i>ARTS</i></span></div><p>Custom branding and creative production.<br />Made in Nigeria.</p><div className="footer-links"><a href="#work">Instagram <Instagram size={15} /></a><a href="#contact">Enquire <MessageCircle size={15} /></a></div><small>© {new Date().getFullYear()} Rainbow Arts</small></footer>
 
       {lightbox && <div className="lightbox" onClick={() => setLightbox(null)}><button aria-label="Close"><X /></button><img src={`/assets/${lightbox}`} alt="Rainbow Arts project enlarged" onClick={(e) => e.stopPropagation()} /></div>}
     </main>
