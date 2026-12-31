@@ -16,16 +16,33 @@ const services = [
   ["06", "Stamps & finishing", "Rubber stamps, keyholders and the small details that make your business look complete."],
 ];
 
-const gallery = [
-  "IMG-20261231-WA0024.jpg", "IMG-20261231-WA0034.jpg", "IMG-20261231-WA0011.jpg", "IMG-20261231-WA0032.jpg",
-  "IMG-20261231-WA0038.jpg", "IMG-20261231-WA0055.jpg", "IMG-20261231-WA0047.jpg", "IMG-20261231-WA0051.jpg",
-  "IMG-20261231-WA0057.jpg", "IMG-20261231-WA0039.jpg", "IMG-20261231-WA0021.jpg", "IMG-20261231-WA0048.jpg",
+const catalogue = [
+  { image: "IMG-20261231-WA0037.jpg", category: "Logo & branding", title: "Logo production" },
+  { image: "IMG-20261231-WA0055.jpg", category: "Logo & branding", title: "Branded shirts" },
+  { image: "IMG-20261231-WA0051.jpg", category: "Logo & branding", title: "Branded caps" },
+  { image: "IMG-20261231-WA0024.jpg", category: "Signs & numbers", title: "Illuminated shop sign" },
+  { image: "IMG-20261231-WA0034.jpg", category: "Signs & numbers", title: "Front sign lettering" },
+  { image: "IMG-20261231-WA0038.jpg", category: "Signs & numbers", title: "Night sign finish" },
+  { image: "IMG-20261231-WA0032.jpg", category: "Awards & plaques", title: "Custom award plaque" },
+  { image: "IMG-20261231-WA0011.jpg", category: "Awards & plaques", title: "Trophy set" },
+  { image: "IMG-20261231-WA0039.jpg", category: "Awards & plaques", title: "Medals and ribbons" },
+  { image: "IMG-20261231-WA0047.jpg", category: "Prints & stickers", title: "Rubber stamps" },
+  { image: "IMG-20261231-WA0048.jpg", category: "Prints & stickers", title: "Stamp finishing" },
+  { image: "IMG-20261231-WA0057.jpg", category: "Prints & stickers", title: "Personalised keyholders" },
+];
+
+const videoStories = [
+  { file: "VID-20261231-WA0062.mp4", title: "Making the sign", note: "Workshop process" },
+  { file: "VID-20261231-WA0063.mp4", title: "Installing the sign", note: "On-site finish" },
+  { file: "VID-20261231-WA0058.mp4", title: "Lettering by hand", note: "Detail work" },
+  { file: "VID-20261231-WA0061.mp4", title: "Bringing it together", note: "Large-format work" },
 ];
 
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const [menu, setMenu] = useState(false);
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [category, setCategory] = useState("All work");
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -61,9 +78,11 @@ export default function Home() {
 
       <section className="intro section reveal"><p className="eyebrow">Built for real businesses</p><h2>From the first idea<br />to the final <em>finish.</em></h2><div className="intro-grid"><p>Rainbow Arts helps people and businesses look the part. From a fresh logo to the sign above your shop, we handle the details that make your name stand out.</p><p>Everything you see here comes from our actual work — signs made by hand, awards finished with care and branding made for people in our community.</p></div></section>
 
-      <section className="work section" id="work"><div className="section-head reveal"><div><p className="eyebrow">Selected work</p><h2>Things we have<br /><em>made.</em></h2></div><p className="side-copy">A small look at the signs, awards, branding and finishing that leave our workshop.</p></div><div className="gallery-grid">{gallery.map((image, i) => <button key={image} className={`gallery-item item-${i + 1} reveal`} onClick={() => setLightbox(image)}><img src={`/assets/${image}`} alt="Rainbow Arts project" /><span className="gallery-label">View project <ArrowUpRight size={14} /></span></button>)}</div></section>
+      <section className="work section" id="work"><div className="section-head reveal"><div><p className="eyebrow">The Rainbow Arts catalogue</p><h2>Find the work<br /><em>you need.</em></h2></div><p className="side-copy">Choose a service to see related work from the workshop. Every image here comes from the supplied Rainbow Arts archive.</p></div><div className="catalogue-tabs reveal">{["All work", "Logo & branding", "Signs & numbers", "Awards & plaques", "Prints & stickers"].map((item) => <button key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div><div className="catalogue-grid">{catalogue.filter((item) => category === "All work" || item.category === category).map((item, i) => <button key={item.image} className={`catalogue-item reveal`} onClick={() => setLightbox(item.image)}><img src={`/assets/${item.image}`} alt={item.title} /><span className="catalogue-meta"><b>{item.title}</b><small>{item.category}</small></span><span className="gallery-label">View work <ArrowUpRight size={14} /></span></button>)}</div></section>
 
       <section className="process section"><div className="process-card reveal"><p className="eyebrow">How it works</p><h2>Tell us what<br />you need.</h2><p>Send a message, show us your idea and we will guide you from there. We work with your size, your budget and your deadline.</p><a href="#contact" className="button button-light">Make an enquiry <ArrowUpRight size={17} /></a></div><div className="process-video reveal"><video autoPlay muted loop playsInline poster="/assets/IMG-20261231-WA0034.jpg"><source src="/assets/VID-20261231-WA0062.mp4" type="video/mp4" /></video><div className="video-play"><Play size={19} fill="currentColor" /></div><span>In the workshop</span></div></section>
+
+      <section className="video-section section"><div className="section-head reveal"><div><p className="eyebrow">Inside the workshop</p><h2>See the work<br /><em>come alive.</em></h2></div><p className="side-copy">Watch real production clips from Rainbow Arts. Tap any story to watch it with sound.</p></div><div className="video-grid">{videoStories.map((video) => <article className="video-card reveal" key={video.file}><video controls muted playsInline preload="metadata" poster="/assets/IMG-20261231-WA0034.jpg"><source src={`/assets/${video.file}`} type="video/mp4" /></video><div><p>{video.note}</p><h3>{video.title}</h3></div></article>)}</div></section>
 
       <section className="services section" id="services"><div className="section-head reveal"><div><p className="eyebrow">What we do</p><h2>Good work,<br /><em>properly done.</em></h2></div><p className="side-copy">Simple services, clear process and a finish you will be proud to put your name on.</p></div><div className="service-list">{services.map(([num, title, copy]) => <div className="service-row reveal" key={num}><span>{num}</span><h3>{title}</h3><p>{copy}</p><ArrowUpRight className="service-arrow" size={21} /></div>)}</div></section>
 
